@@ -157,7 +157,7 @@
     viewEl.innerHTML = `<div class="tpage quali">
       <div class="joinbox">
         <p class="eyebrow">Qualifying · ${esc(T[q.track].name)} · ${lapsTxt(q.laps)}</p>
-        <h2>Scanne den Code und fahr deine Bestzeit</h2>
+        <h2>Code scannen und Bestzeit fahren</h2>
         <canvas id="qr" class="qr" role="img" aria-label="QR-Code zum Mitspielen"></canvas>
         <p class="joinurl">Ohne Kamera: <b>${esc(host)}/mitspielen</b> öffnen und den Code <b class="code">${esc(room.code)}</b> eingeben.</p>
         <p class="qmeta">${q.char >= 0 ? 'Alle fahren mit ' + esc(C[q.char].name) : 'Spielfigur frei wählbar'} · Zeitfahren mit 3× Turbo</p>
@@ -251,7 +251,7 @@
     const opts = sel => sortedPlayers().map(p => `<option value="${esc(p.pid)}" ${p.pid === sel ? 'selected' : ''}>${esc(p.name)}${p.total != null ? ' · ' + KK.fmt(p.total) : ''}</option>`).join('');
     viewEl.innerHTML = `<div class="tpage duelsetup">
       <div class="thead row">
-        <div><h2>Finale einrichten</h2><p>Die Schnellsten aus dem Qualifying sind vorausgewählt. Wer schneller war, startet weiter vorn. Mit der Auswahlliste tauschst du Fahrer aus.</p></div>
+        <div><h2>Finale einrichten</h2><p>Die Schnellsten aus dem Qualifying sind vorausgewählt. Wer schneller war, startet weiter vorn. Mit der Auswahlliste tauschen Sie Fahrer aus.</p></div>
         <div class="seg" role="radiogroup" aria-label="Anzahl Fahrer">
           <button role="radio" aria-checked="${n === 2}" data-n="2">2 Fahrer</button>
           <button role="radio" aria-checked="${n === 3}" data-n="3">3 Fahrer</button>
@@ -307,7 +307,7 @@
     });
     const ok = !missing.length;
     const b = $('#btnStart'); if (b) b.disabled = !ok;
-    const h = $('#startHint'); if (h) h.textContent = ok ? 'Alle bereit.' : 'Warte auf: ' + missing.join(', ');
+    const h = $('#startHint'); if (h) h.textContent = ok ? 'Alle bereit.' : 'Es fehlt noch: ' + missing.join(', ');
   }
 
   // ---------- 4. Live-Finale am Beamer

@@ -1,5 +1,5 @@
 // Tests der Raum-Logik ohne Server:  node --test tests/room.test.mjs
-// Geprüft wird die Anmeldung: Vorname reicht, gleicher Name → „Bist du das?“, „Ja“ übernimmt den Eintrag.
+// Geprüft wird die Anmeldung: Vorname reicht, gleicher Name → „Sind Sie das?“, „Ja“ übernimmt den Eintrag.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RoomLogic, cleanName } from '../src/room.js';
@@ -25,7 +25,7 @@ test('Namen werden geprüft und vereinheitlicht', () => {
   assert.equal(cleanName('Lena', 'Kö'), null);
 });
 
-test('Vorname reicht; gleicher Name → „Bist du das?“, „Ja“ übernimmt den Eintrag', async () => {
+test('Vorname reicht; gleicher Name → „Sind Sie das?“, „Ja“ übernimmt den Eintrag', async () => {
   const R = makeRoom();
   const T = R.conn();
   await R.logic.open(T, { code: 'ABCDE', role: 'teacher', key: 'k'.repeat(20) });

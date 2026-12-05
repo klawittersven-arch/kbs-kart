@@ -29,8 +29,8 @@
     net.open();
   }
   function onStopped(why) {
-    if (why === 'no-room') return showError('Diese Klasse gibt es nicht (mehr).', 'Prüfe den Code oder scanne den QR-Code am Beamer erneut.', true);
-    if (why === 'ended') return showError('Die Sitzung ist beendet.', 'Danke fürs Mitfahren! Du kannst die Seite jetzt schließen.');
+    if (why === 'no-room') return showError('Diese Klasse gibt es nicht (mehr).', 'Prüfen Sie den Code oder scannen Sie den QR-Code am Beamer erneut.', true);
+    if (why === 'ended') return showError('Die Sitzung ist beendet.', 'Danke fürs Mitfahren! Sie können die Seite jetzt schließen.');
   }
   function onMessage(m) {
     switch (m.t) {
@@ -43,9 +43,9 @@
       case 'kicked':
         U.store('kbs.pid', null); U.store(resKey(), null); pid = U.randomId(16); U.store('kbs.pid', pid);
         stopRace(); net.close();
-        showError('Du wurdest von der Lehrkraft aus der Liste entfernt.', 'Wenn das ein Versehen war, scanne den QR-Code noch einmal.');
+        showError('Sie wurden von der Lehrkraft aus der Liste entfernt.', 'Wenn das ein Versehen war, scannen Sie den QR-Code noch einmal.');
         break;
-      case 'ended': stopRace(); showError('Die Sitzung ist beendet.', 'Danke fürs Mitfahren! Du kannst die Seite jetzt schließen.'); break;
+      case 'ended': stopRace(); showError('Die Sitzung ist beendet.', 'Danke fürs Mitfahren! Sie können die Seite jetzt schließen.'); break;
       case 'st': case 'ev': KK.netIn(m); break;
     }
   }
@@ -96,8 +96,8 @@
     const me = you && you.me;
     setPanel(`<div class="card">
       <h2>Das Finale läuft am Beamer</h2>
-      <p>${me && me.total ? `Deine Qualifying-Zeit: <strong>${KK.fmt(me.total)}</strong>${me.rank ? ` · Platz ${me.rank} von ${me.of}` : ''}. ` : ''}Danke fürs Mitfahren! Du kannst die Seite jetzt schließen.</p>
-      <p>Wenn du sie offen lässt, meldet sie sich von selbst, sobald deine Lehrkraft dich ins Finale holt.</p></div>`);
+      <p>${me && me.total ? `Ihre Qualifying-Zeit: <strong>${KK.fmt(me.total)}</strong>${me.rank ? ` · Platz ${me.rank} von ${me.of}` : ''}. ` : ''}Danke fürs Mitfahren! Sie können die Seite jetzt schließen.</p>
+      <p>Wenn Sie sie offen lassen, meldet sie sich von selbst, sobald Ihre Lehrkraft Sie ins Finale holt.</p></div>`);
   }
 
   // ---------------------------------------------------------------- Ansichten
@@ -108,7 +108,7 @@
     view = 'code';
     setPanel(`<form class="card" id="codeForm" novalidate>
       <h2>Mitfahren</h2>
-      <p>Scanne den QR-Code am Beamer oder gib den Code ein, der dort steht.</p>
+      <p>Scannen Sie den QR-Code am Beamer oder geben Sie den Code ein, der dort steht.</p>
       <div class="field"><label for="inCode">Code</label><input id="inCode" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="5" placeholder="z. B. K7QXM" value=""></div>
       ${err ? `<p class="err">${esc(err)}</p>` : ''}
       <button class="big-btn" type="submit">Weiter</button></form>`);
@@ -122,7 +122,7 @@
   function renderConnecting() { view = 'connecting'; setPanel(`<div class="card"><h2>Verbinde …</h2><p>Einen Moment, die Klasse wird gesucht.</p></div>`); }
   function renderWait() {
     view = 'wait';
-    setPanel(`<div class="card"><h2>Gleich geht's los</h2><p>Deine Lehrkraft richtet das Qualifying gerade ein. Lass diese Seite offen, sie aktualisiert sich von selbst.</p><div class="pulse" aria-hidden="true"></div></div>`);
+    setPanel(`<div class="card"><h2>Gleich geht's los</h2><p>Ihre Lehrkraft richtet das Qualifying gerade ein. Lassen Sie diese Seite offen, sie aktualisiert sich von selbst.</p><div class="pulse" aria-hidden="true"></div></div>`);
   }
   function showError(title, text, retry) {
     view = 'error';
@@ -135,8 +135,8 @@
     const q = you.quali;
     setPanel(`<form class="card" id="nameForm" novalidate>
       <h2>Qualifying</h2>
-      <p><strong>${esc(trackName(q.track))}</strong> · ${q.laps} ${q.laps === 1 ? 'Runde' : 'Runden'} · Zeitfahren mit 3× Turbo. Deine Gesamtzeit erscheint am Beamer.</p>
-      <p class="hint">Gas gibt das Spiel automatisch. Raketenstart: Tippe <b>Drift</b>, wenn das dritte rote Licht angeht.</p>
+      <p><strong>${esc(trackName(q.track))}</strong> · ${q.laps} ${q.laps === 1 ? 'Runde' : 'Runden'} · Zeitfahren mit 3× Turbo. Ihre Gesamtzeit erscheint am Beamer.</p>
+      <p class="hint">Gas gibt das Spiel automatisch. Raketenstart: Tippen Sie <b>Drift</b>, wenn das dritte rote Licht angeht.</p>
       <div class="row">
         <div class="field grow"><label for="inFirst">Vorname</label><input id="inFirst" autocomplete="given-name" maxlength="16" value="${esc(form.first)}" required></div>
         <div class="field initial"><label for="inInit">Nachname</label><input id="inInit" maxlength="1" autocapitalize="characters" autocomplete="off" value="${esc(form.initial)}" placeholder="K"></div>
@@ -149,10 +149,10 @@
     f.oninput = upd; i.oninput = upd;
     $('#nameForm').onsubmit = e => {
       e.preventDefault(); upd();
-      if (!NAME_RE.test(form.first.trim())) { form.err = 'Bitte gib deinen Vornamen ein (nur Buchstaben).'; return renderName(); }
+      if (!NAME_RE.test(form.first.trim())) { form.err = 'Bitte geben Sie Ihren Vornamen ein (nur Buchstaben).'; return renderName(); }
       // Anfangsbuchstabe freiwillig – nötig nur, wenn es den Vornamen schon gibt (dann fragt der Server nach)
       if (form.initial.trim() && !INIT_RE.test(form.initial.trim())) { form.err = 'Vom Nachnamen bitte nur den ersten Buchstaben.'; return renderName(); }
-      if (!form.initial.trim() && form.first.trim().length < 2) { form.err = 'Bitte gib deinen Vornamen ein (nur Buchstaben).'; return renderName(); }
+      if (!form.initial.trim() && form.first.trim().length < 2) { form.err = 'Bitte geben Sie Ihren Vornamen ein (nur Buchstaben).'; return renderName(); }
       form.err = '';
       if (you.quali.char >= 0) { form.char = you.quali.char; renderChar(true); } else renderChar(false);
     };
@@ -171,15 +171,15 @@
     if (fixed) {
       const c = C[form.char];
       setPanel(`<div class="card">
-        <h2>Deine Spielfigur</h2>
-        <p>Deine Lehrkraft hat für alle dieselbe Figur gewählt.</p>
+        <h2>Ihre Spielfigur</h2>
+        <p>Ihre Lehrkraft hat für alle dieselbe Figur gewählt.</p>
         <div class="fixed-char"><canvas width="80" height="80" id="fc"></canvas><div><b>${esc(c.name)}</b><span>${esc(c.kind)} · ${esc(c.cls)}gewicht</span></div></div>
         <button class="big-btn" id="btnGo">Los geht's!</button>
         <button class="ghost-btn" id="btnBack">Namen ändern</button></div>`);
       portrait($('#fc'), form.char);
     } else {
       setPanel(`<div class="card">
-        <h2>Wähle deine Figur</h2>
+        <h2>Wählen Sie Ihre Figur</h2>
         <div class="cgrid" role="radiogroup" aria-label="Spielfigur">${C.map((c, i) => `<button class="cpick" role="radio" aria-checked="${i === form.char}" data-i="${i}"><canvas width="80" height="80"></canvas><b>${esc(c.name)}</b><span>${esc(c.cls)}</span></button>`).join('')}</div>
         <div class="statbox" id="stats"></div>
         <button class="big-btn" id="btnGo">Los geht's!</button>
@@ -205,7 +205,7 @@
     view = 'frage';
     setPanel(`<div class="card namensfrage">
       <h2>„${esc(name || preview())}“ fährt schon mit</h2>
-      <p>Bist du das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
+      <p>Sind Sie das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
       <button class="big-btn" id="btnIchBins">Ja, das bin ich</button>
       <button class="ghost-btn" id="btnAndere">Nein, ich bin jemand anderes</button></div>`);
     $('#btnIchBins').onclick = () => {
@@ -213,7 +213,7 @@
       net.send({ t: 'join', first: form.first.trim(), initial: form.initial.trim(), char: form.char, ask: true, confirm: true }, true);
     };
     $('#btnAndere').onclick = () => {
-      form.err = 'Dann ergänze bitte den ersten Buchstaben deines Nachnamens.'; renderName();
+      form.err = 'Dann ergänzen Sie bitte den ersten Buchstaben Ihres Nachnamens.'; renderName();
       setTimeout(() => { const i = $('#inInit'); if (i) i.focus(); }, 50);
     };
   }
@@ -224,8 +224,8 @@
 
   function renderInterrupted() {
     view = 'interrupted';
-    setPanel(`<div class="card"><h2>Dein Lauf wurde unterbrochen</h2>
-      <p>Du bist angemeldet, aber es ist noch keine Zeit angekommen. Starte das Qualifying neu.</p>
+    setPanel(`<div class="card"><h2>Ihr Lauf wurde unterbrochen</h2>
+      <p>Sie sind angemeldet, aber es ist noch keine Zeit angekommen. Starten Sie das Qualifying neu.</p>
       <button class="big-btn" id="btnGo">Rennen starten</button></div>`);
     $('#btnGo').onclick = () => { KK.AU.init(); startQuali(); };
   }
@@ -239,21 +239,21 @@
       <h2>Ziel!</h2>
       <div class="result-time">${total ? KK.fmt(total) : '–'}</div>
       ${laps && laps.length > 1 ? `<ol class="laplist">${laps.map((t, i) => `<li><span>Runde ${i + 1}</span><span>${KK.fmt(t)}</span></li>`).join('')}</ol>` : ''}
-      <p class="sendstate ${sent ? 'ok' : ''}">${sent ? `Deine Zeit ist am Beamer angekommen.${me.rank ? ` Du bist gerade auf <strong>Platz ${me.rank}</strong> von ${me.of}.` : ''}` : 'Deine Zeit wird gesendet …'}</p>
-      <p>Lass die Seite offen. Die zwei Schnellsten fahren gleich das Finale gegeneinander.</p></div>`);
+      <p class="sendstate ${sent ? 'ok' : ''}">${sent ? `Ihre Zeit ist am Beamer angekommen.${me.rank ? ` Sie sind gerade auf <strong>Platz ${me.rank}</strong> von ${me.of}.` : ''}` : 'Ihre Zeit wird gesendet …'}</p>
+      <p>Lassen Sie die Seite offen. Die zwei Schnellsten fahren gleich das Finale gegeneinander.</p></div>`);
   }
 
   function renderDuelInvite(d) {
     view = 'invite';
     const others = d.names.map((nm, i) => i).filter(i => i !== d.slot);
     const vs = d.names.length === 2
-      ? `<div class="versus"><div><canvas width="80" height="80" data-c="${d.chars[d.slot]}"></canvas><b>${esc(d.names[d.slot])}</b><span>Du</span></div><em>gegen</em><div><canvas width="80" height="80" data-c="${d.chars[others[0]]}"></canvas><b>${esc(d.names[others[0]])}</b><span>Gegner</span></div></div>`
-      : `<div class="field4" style="grid-template-columns:repeat(${d.names.length},minmax(0,1fr))">${d.names.map((nm, i) => `<div class="${i === d.slot ? 'me' : ''}"><canvas width="80" height="80" data-c="${d.chars[i]}"></canvas><b>${esc(nm)}</b><span>${i === d.slot ? 'Du · ' : ''}Startplatz ${i + 1}</span></div>`).join('')}</div>`;
+      ? `<div class="versus"><div><canvas width="80" height="80" data-c="${d.chars[d.slot]}"></canvas><b>${esc(d.names[d.slot])}</b><span>Sie</span></div><em>gegen</em><div><canvas width="80" height="80" data-c="${d.chars[others[0]]}"></canvas><b>${esc(d.names[others[0]])}</b><span>Gegner</span></div></div>`
+      : `<div class="field4" style="grid-template-columns:repeat(${d.names.length},minmax(0,1fr))">${d.names.map((nm, i) => `<div class="${i === d.slot ? 'me' : ''}"><canvas width="80" height="80" data-c="${d.chars[i]}"></canvas><b>${esc(nm)}</b><span>${i === d.slot ? 'Sie · ' : ''}Startplatz ${i + 1}</span></div>`).join('')}</div>`;
     setPanel(`<div class="card invite">
-      <h2>Du fährst im Finale!</h2>
+      <h2>Sie fahren im Finale!</h2>
       ${vs}
-      <p><strong>${esc(trackName(d.track))}</strong> · ${d.laps} ${d.laps === 1 ? 'Runde' : 'Runden'} · ${d.names.length} Fahrer · mit Items. Du startest von <strong>Startplatz ${d.slot + 1}</strong>. Das Rennen beginnt, sobald deine Lehrkraft am Beamer auf „Rennen starten“ drückt.</p>
-      <p class="hint">Tipp: Halte dein Handy quer, dann sind die Tasten links und rechts. Gas gibt das Spiel automatisch, Raketenstart mit <b>Drift</b> beim dritten roten Licht.</p>
+      <p><strong>${esc(trackName(d.track))}</strong> · ${d.laps} ${d.laps === 1 ? 'Runde' : 'Runden'} · ${d.names.length} Fahrer · mit Items. Sie starten von <strong>Startplatz ${d.slot + 1}</strong>. Das Rennen beginnt, sobald Ihre Lehrkraft am Beamer auf „Rennen starten“ drückt.</p>
+      <p class="hint">Tipp: Halten Sie Ihr Handy quer, dann sind die Tasten links und rechts. Gas gibt das Spiel automatisch, Raketenstart mit <b>Drift</b> beim dritten roten Licht.</p>
       <button class="ghost-btn" id="btnSnd">Ton testen</button></div>`);
     panel.querySelectorAll('canvas[data-c]').forEach(c => portrait(c, +c.dataset.c));
     $('#btnSnd').onclick = () => { KK.AU.init(); KK.SFX.ok(); };
@@ -268,8 +268,8 @@
     setPanel(`<div class="card result ${win ? 'win' : ''}">
       <h2>${title}</h2>
       <canvas width="80" height="80" id="pvr" class="big-port"></canvas>
-      <p>${win ? `Deine Zeit: <strong>${wt ? KK.fmt(wt) : '–'}</strong>` : d.winner >= 0 ? `${esc(d.names[d.winner])} war zuerst im Ziel${wt ? ` (<strong>${KK.fmt(wt)}</strong>)` : ''}.${n > 2 && place ? ` Du bist <strong>${place}.</strong> von ${n}.` : ''}` : ''}</p>
-      <p>Die Siegerehrung siehst du am Beamer.</p></div>`);
+      <p>${win ? `Ihre Zeit: <strong>${wt ? KK.fmt(wt) : '–'}</strong>` : d.winner >= 0 ? `${esc(d.names[d.winner])} war zuerst im Ziel${wt ? ` (<strong>${KK.fmt(wt)}</strong>)` : ''}.${n > 2 && place ? ` Sie sind <strong>${place}.</strong> von ${n}.` : ''}` : ''}</p>
+      <p>Die Siegerehrung sehen Sie am Beamer.</p></div>`);
     portrait($('#pvr'), d.chars[d.slot]);
   }
 
@@ -321,7 +321,7 @@
     };
     KK.H.onPost = () => {
       if (you && you.duel && you.duel.state === 'done') finishDuelView();
-      else { raceNote.textContent = 'Warte auf die Siegerehrung …'; raceNote.hidden = false; }
+      else { raceNote.textContent = 'Gleich kommt die Siegerehrung …'; raceNote.hidden = false; }
     };
   }
   function finishDuelView() {
