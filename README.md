@@ -39,7 +39,7 @@ Voraussetzung: ein kostenloses Cloudflare-Konto und dieses Repository bei GitHub
 
 1. **Lehrer-Link am Laptop öffnen**, Beamer und Lautsprecher an. Oben rechts steht der Code der Sitzung.
 2. **Qualifying einrichten:** Strecke, Rundenzahl (1–5) und Spielfigur wählen. Bei „Freie Wahl“ suchen sich die SuS ihre Figur selbst aus. Dann **Qualifying starten und QR-Code zeigen**.
-3. **Die SuS scannen den QR-Code**, geben Vornamen und den ersten Buchstaben des Nachnamens ein (z. B. „Lena K.“), wählen ihre Figur und tippen auf **Los geht's!**. Das Rennen startet sofort auf dem Handy.
+3. **Die SuS scannen den QR-Code**, geben Vornamen und den ersten Buchstaben des Nachnamens ein (z. B. „Lena K.“), wählen ihre Figur und tippen auf **Los geht's!**. Das Rennen startet sofort auf dem Handy. Der Vorname reicht; gibt es ihn schon, fragt das Handy „Bist du das?“ – **Ja** übernimmt den vorhandenen Eintrag samt Stand (z. B. anderes Handy oder anderer Browser), **Nein** bittet um den Anfangsbuchstaben. So steht niemand doppelt am Beamer.
    - Gefahren wird im Zeitfahren mit 3× Turbo, wie im Einzelspiel.
    - Während des Rennens ist das Handy **nicht** mit dem Server verbunden. Erst im Ziel wird die Gesamtzeit einmal gesendet. Das schont das Schul-WLAN.
 4. **Die Zeiten erscheinen live am Beamer**, sortiert nach Gesamtzeit. Unpassende Namen entfernst du mit dem **×** neben dem Eintrag. Mit **Qualifying neu starten** beginnt eine neue Runde mit denselben Einstellungen und demselben QR-Code; die bisherigen Zeiten werden dabei gelöscht.
@@ -67,7 +67,7 @@ Voraussetzung: ein kostenloses Cloudflare-Konto und dieses Repository bei GitHub
 
 ## Datenschutz
 
-- **Gespeichert wird nur:** Vorname mit Anfangsbuchstabe des Nachnamens, gewählte Spielfigur und Rennzeiten. Keine Konten, keine E-Mail-Adressen, keine Cookies, keine Werbung, kein Tracking.
+- **Gespeichert wird nur:** Vorname (ggf. mit Anfangsbuchstabe des Nachnamens), gewählte Spielfigur und Rennzeiten. Keine Konten, keine E-Mail-Adressen, keine Cookies, keine Werbung, kein Tracking.
 - Die Daten liegen im Klassenraum-Speicher bei Cloudflare und werden **6 Stunden nach der letzten Änderung automatisch gelöscht**. Sofort löschen: **Sitzung → Sitzung beenden und Daten jetzt löschen**.
 - Im Browser der Handys speichert die Seite eine zufällige Geräte-Kennung und die eigene Zeit, bis sie angekommen ist. Im Browser der Lehrkraft liegen Code und Einstellungen der Sitzung.
 - Schriften und Programmbibliotheken liegen im Projekt selbst. Die Seiten laden nichts von Google oder anderen Drittanbietern nach.
